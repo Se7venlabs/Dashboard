@@ -396,6 +396,180 @@ body::before {
   cursor: not-allowed;
 }
 
+/* ── STATEMENTS ── */
+.statements-section { margin-bottom: 28px; }
+.statements-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.statements-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+/* Upload zone */
+.upload-zone {
+  border: 2px dashed #2a2a2a;
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.upload-zone:hover {
+  border-color: var(--purple);
+  background: rgba(168, 85, 247, 0.04);
+}
+.upload-zone.drag-over {
+  border-color: var(--purple);
+  background: rgba(168, 85, 247, 0.08);
+}
+.upload-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+.upload-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.upload-subtitle {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.upload-formats {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.format-pill {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+.upload-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: transparent;
+  color: var(--purple);
+  cursor: pointer;
+  margin-top: 16px;
+  transition: all 0.2s;
+}
+.upload-btn:hover {
+  background: var(--purple-dim);
+  border-color: var(--purple);
+}
+
+/* Uploaded statements list */
+.statements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.statement-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s;
+}
+.statement-item:hover { border-color: #333; }
+
+.statement-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+.statement-icon.pdf { background: var(--red-dim); color: var(--red); }
+.statement-icon.csv { background: var(--green-dim); color: var(--green); }
+
+.statement-meta { flex: 1; min-width: 0; }
+.statement-name {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+.statement-detail {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.statement-source {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.statement-source.ascap { background: rgba(59, 130, 246, 0.12); color: #5b9bf6; }
+.statement-source.socan { background: rgba(232, 121, 0, 0.12); color: #e87900; }
+.statement-source.spotify { background: rgba(30, 215, 96, 0.12); color: #1ed760; }
+
+.statement-status {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.statement-status.analyzed { background: var(--green-dim); color: var(--green); }
+.statement-status.processing { background: var(--amber-dim); color: var(--amber); }
+.statement-status.uploaded { background: var(--purple-dim); color: var(--purple); }
+
+.statements-note {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .statements-layout { grid-template-columns: 1fr; }
+}
+
 /* ── PLATFORM STRIP ── */
 .platform-strip {
   display: grid;
@@ -907,6 +1081,73 @@ body::before {
       <div class="usage-bar-wrap">
         <div class="usage-bar"><div class="fill report"></div></div>
         <button class="usage-btn report-btn" disabled>Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATEMENT UPLOADS -->
+  <div class="section-label animate-in delay-5">// royalty statements</div>
+  <div class="statements-section">
+    <div class="statements-card animate-in delay-5">
+      <div class="card-header">
+        <h3>Statement Uploads</h3>
+        <div class="count-badge" style="background:var(--purple-dim);color:var(--purple)">3 uploaded</div>
+      </div>
+      <div class="statements-layout">
+
+        <!-- Upload zone -->
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">&#8682;</div>
+          <div class="upload-title">Upload a royalty statement</div>
+          <div class="upload-subtitle">
+            Drop your PRO or DSP statement here<br>
+            to cross-reference against your scan data
+          </div>
+          <div class="upload-formats">
+            <span class="format-pill">CSV</span>
+            <span class="format-pill">PDF</span>
+          </div>
+          <button class="upload-btn">Choose File</button>
+        </div>
+
+        <!-- Uploaded statements -->
+        <div class="statements-list">
+          <div class="statement-item">
+            <div class="statement-icon pdf">PDF</div>
+            <div class="statement-meta">
+              <div class="statement-name">ASCAP_Statement_Q1_2026.pdf</div>
+              <div class="statement-detail">Uploaded Apr 12 · 14 tracks matched</div>
+            </div>
+            <span class="statement-source ascap">ASCAP</span>
+            <span class="statement-status analyzed">&#10003; Analyzed</span>
+          </div>
+
+          <div class="statement-item">
+            <div class="statement-icon csv">CSV</div>
+            <div class="statement-meta">
+              <div class="statement-name">Spotify_Streaming_Report_Mar2026.csv</div>
+              <div class="statement-detail">Uploaded Apr 10 · 14 tracks matched</div>
+            </div>
+            <span class="statement-source spotify">Spotify</span>
+            <span class="statement-status analyzed">&#10003; Analyzed</span>
+          </div>
+
+          <div class="statement-item">
+            <div class="statement-icon pdf">PDF</div>
+            <div class="statement-meta">
+              <div class="statement-name">SOCAN_Royalty_Statement_2025_Annual.pdf</div>
+              <div class="statement-detail">Uploaded Apr 14 · Processing</div>
+            </div>
+            <span class="statement-source socan">SOCAN</span>
+            <span class="statement-status processing">&#9697; Processing</span>
+          </div>
+
+          <div class="statements-note">
+            // supported: ASCAP · BMI · SOCAN · GEMA · PRS · SoundExchange · Spotify · Apple Music · DSP sales reports<br>
+            // statements are parsed via AI and cross-referenced against your scan data to surface discrepancies
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
